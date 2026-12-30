@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route & Traffic Planner</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">🧭</span><h1>Route &amp; Traffic Planner</h1></div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="planner">Route planner</button>
+      <button class="tab" data-tab="forecast">City forecast</button>
+    </nav>
+    <div class="tools">
+      <select id="layer" title="Map style">
+        <option value="street">🗺️ Street</option>
+        <option value="satellite">🛰️ Satellite</option>
+        <option value="light">☀️ Light map</option>
+        <option value="dark">🌙 Dark map</option>
+      </select>
+      <button id="theme" title="Toggle page theme">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="map"></section>
+
+    <aside>
+      <!-- Route planner -->
+      <div id="planner" class="panel">
+        <div class="card">
+          <label for="fromInput">📍 From</label>
+          <div class="search">
+            <input id="fromInput" placeholder="Search a place, or click the map" autocomplete="off">
+            <button id="fromBtn" title="Search">🔍</button>
+          </div>
+          <ul class="suggest" id="fromSuggest"></ul>
+
+          <label for="toInput">🏁 To</label>
+          <div class="search">
+            <input id="toInput" placeholder="Search a destination" autocomplete="off">
+            <button id="toBtn" title="Search">🔍</button>
+          </div>
+          <ul class="suggest" id="toSuggest"></ul>
+
+          <label>Travel by</label>
+          <div class="modes">
+            <button class="mode active" data-mode="car">🚗 Car</button>
+            <button class="mode" data-mode="motorbike">🏍️ Motorbike</button>
+            <button class="mode" data-mode="bicycle">🚲 Bicycle</button>
+            <button class="mode" data-mode="walk">🚶 Walk</button>
+          </div>
+
+          <div class="row">
+            <button id="compare" class="primary">Compare routes</button>
+            <button id="clear">Clear</button>
+          </div>
+          <p id="status" class="status"></p>
+        </div>
+
+        <div class="card" id="results">
+          <h3>How it works</h3>
+          <p class="hint">Search or click the map to set a start and a destination. You'll see every route option with its time, distance, and road types, so you can judge the trade-off yourself.</p>
+        </div>
+      </div>
+
+      <!-- City forecast -->
+      <div id="forecast" class="panel hidden">
+        <div class="card">
+          <p class="hint">Demo corridors with synthetic data. Model predictions, not live traffic.</p>
+          <p id="updated" class="hint">Loading...</p>
+          <label for="horizon">Forecast time: <strong id="hLabel">Now</strong></label>
+          <input type="range" id="horizon" min="0" max="6" value="0" step="1">
+          <div class="legend">
+            <span><i style="background:#22c55e"></i>Free</span>
+            <span><i style="background:#facc15"></i>Moderate</span>
+            <span><i style="background:#f97316"></i>Heavy</span>
+            <span><i style="background:#ef4444"></i>Severe</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Roads</h3>
+          <ul id="segList" class="seglist"></ul>
+        </div>
+        <div class="card">
+          <h3 id="chartTitle">Select a road</h3>
+          <canvas id="chart"></canvas>
+        </div>
+        <div class="card" id="metrics">
+          <h3>Model accuracy</h3>
+          <p>Loading...</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="planner.js"></script>
+  <script src="forecast.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
